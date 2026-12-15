@@ -1,4 +1,4 @@
-package org.example.et_doo.model;
+package org.example.taller_cicloruta.model;
 
 import java.util.Objects;
 
