@@ -13,7 +13,7 @@ import java.net.URL;
  */
 public class App extends Application {
 
-    private static final String VISTA_PRINCIPAL = "/org/example/Taller_CicloRuta/view/main-view.fxml";
+    private static final String VISTA_PRINCIPAL = "/org/example/taller_cicloruta/view/main-view.fxml";
 
     @Override
     public void start(Stage stage) throws Exception {
