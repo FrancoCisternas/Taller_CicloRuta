@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>ET_DOO</artifactId>
+    <artifactId>taller_cicloruta</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>ET_DOO</name>
+    <name>taller_cicloruta</name>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -68,7 +68,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>org.example.et_doo/org.example.et_doo.App</mainClass>
+                            <mainClass>org.example.taller_cicloruta/org.example.taller_cicloruta.App</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
