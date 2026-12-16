@@ -69,3 +69,11 @@ CREATE TABLE bicicleta_carga (
                                      FOREIGN KEY (codigo_ficha) REFERENCES ciclo(codigo_ficha)
                                          ON DELETE CASCADE
 );
+
+USE cicloruta;
+
+INSERT INTO tipo_ciclo (id_tipo, nombre) VALUES
+                                             (1, 'BICICLETA'),
+                                             (2, 'SCOOTER'),
+                                             (3, 'CARGA')
+    ON DUPLICATE KEY UPDATE nombre = VALUES(nombre);
