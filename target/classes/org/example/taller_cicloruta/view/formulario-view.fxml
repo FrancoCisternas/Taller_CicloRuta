@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="490.0" spacing="10.0" style="-fx-background-color: #f4f7f6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.taller_cicloruta.controller.FormularioController">
+    <padding>
+        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0" />
+    </padding>
+    <children>
+        <Label style="-fx-font-weight: bold; -fx-text-fill: #1b4332;" text="1. Datos del Ciclista" />
+        <GridPane hgap="8.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="RUT Ciclista" GridPane.rowIndex="0" />
+                <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <children>
+                        <TextField fx:id="txtRutCiclista" promptText="12345678-9" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnBuscarRut" onAction="#onBuscarRut" style="-fx-background-color: #52796f; -fx-text-fill: white;" text="Buscar" />
+                    </children>
+                </HBox>
+                <Label text="Nombre completo" GridPane.rowIndex="1" />
+                <TextField fx:id="txtNombreCiclista" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Teléfono (9 dígitos)" GridPane.rowIndex="2" />
+                <TextField fx:id="txtTelefonoCiclista" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            </children>
+        </GridPane>
+
+        <Separator />
+        <Label style="-fx-font-weight: bold; -fx-text-fill: #1b4332;" text="2. Datos del Vehículo" />
+        <GridPane hgap="8.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="Tipo de ciclo" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Código ficha" GridPane.rowIndex="1" />
+                <TextField fx:id="txtCodigo" promptText="BIC123 / SCO123 / CAR123" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Marca" GridPane.rowIndex="2" />
+                <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Modelo" GridPane.rowIndex="3" />
+                <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Año fabricación" GridPane.rowIndex="4" />
+                <TextField fx:id="txtAnio" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Label text="Kilómetros" GridPane.rowIndex="5" />
+                <TextField fx:id="txtKilometros" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                <Label text="Estado servicio" GridPane.rowIndex="6" />
+                <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            </children>
+        </GridPane>
+
+        <CheckBox fx:id="chkCadena" text="Incluir lubricación y ajuste de cadena (+$4.500)" />
+
+        <VBox fx:id="boxBicicleta" spacing="8.0" style="-fx-background-color: #e9f5db; -fx-border-color: #95d5b2; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10;">
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #2d6a4f;" text="Datos específicos de Bicicleta" />
+                <GridPane hgap="8.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="150.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Velocidades (1-24)" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtVelocidades" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Modalidad" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbModalidad" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <VBox fx:id="boxScooter" spacing="8.0" style="-fx-background-color: #e9f5db; -fx-border-color: #95d5b2; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10;">
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #2d6a4f;" text="Datos específicos de Scooter" />
+                <GridPane hgap="8.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="150.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Potencia (250-3000 W)" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtPotencia" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Tipo neumático" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbNeumatico" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <VBox fx:id="boxCarga" spacing="8.0" style="-fx-background-color: #e9f5db; -fx-border-color: #95d5b2; -fx-border-radius: 5; -fx-background-radius: 5; -fx-padding: 10;">
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #2d6a4f;" text="Datos específicos de Bicicleta de Carga" />
+                <GridPane hgap="8.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="150.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Capacidad (0-150 kg)" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCapacidadCarga" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Cantidad ruedas (2-4)" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCantidadRuedas" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <Label fx:id="lblErrorFormulario" style="-fx-text-fill: #c1121f; -fx-font-weight: bold;" wrapText="true" />
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button onAction="#onCancelar" style="-fx-background-color: #52796f; -fx-text-fill: white;" text="Cancelar" />
+                <Button defaultButton="true" onAction="#onGuardar" style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;" text="Guardar ficha" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

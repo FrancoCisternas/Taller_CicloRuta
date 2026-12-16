@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="580.0" prefWidth="1040.0" style="-fx-background-color: #f4f7f6;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.taller_cicloruta.controller.MainController">
+    <top>
+        <VBox spacing="10.0" style="-fx-background-color: #1b4332;">
+            <children>
+                <Label style="-fx-text-fill: #ffffff;" text="Taller CicloRuta — Gestión de Mantenciones">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <TextField fx:id="txtBuscar" promptText="Buscar por código (ej. BIC101), RUT o nombre..." HBox.hgrow="ALWAYS" />
+                        <Label style="-fx-text-fill: white; -fx-font-weight: bold;" text="Tipo:" />
+                        <ComboBox fx:id="cmbFiltroTipo" prefWidth="140.0" />
+                        <Button onAction="#onNuevo" style="-fx-background-color: #2d6a4f; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Nueva Ficha" />
+                        <Button onAction="#onEditar" style="-fx-background-color: #52796f; -fx-text-fill: white;" text="Editar" />
+                        <Button onAction="#onEliminar" style="-fx-background-color: #c1121f; -fx-text-fill: white; -fx-font-weight: bold;" text="Eliminar" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+            </padding>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tablaCiclos" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="85.0" text="Código" />
+                <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
+                <TableColumn fx:id="colVehiculo" prefWidth="195.0" text="Marca / Modelo / Año" />
+                <TableColumn fx:id="colDetalle" prefWidth="210.0" text="Detalle Técnico" />
+                <TableColumn fx:id="colCiclista" prefWidth="205.0" text="Ciclista (RUT)" />
+                <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+                <TableColumn fx:id="colCosto" prefWidth="115.0" text="Valor Total" />
+            </columns>
+            <placeholder>
+                <Label text="No hay fichas de servicio para mostrar." />
+            </placeholder>
+            <BorderPane.margin>
+                <Insets bottom="8.0" left="16.0" right="16.0" top="10.0" />
+            </BorderPane.margin>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox spacing="6.0" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER_RIGHT" spacing="28.0">
+                    <children>
+                        <Label fx:id="lblTotalRegistros" style="-fx-font-weight: bold; -fx-text-fill: #2b2d42;" text="Fichas registradas: 0" />
+                        <Label fx:id="lblSumaValores" style="-fx-font-weight: bold; -fx-text-fill: #1b4332;" text="Suma total mantenciones: $0" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" style="-fx-background-color: #eef4ec; -fx-border-color: #b9cfb3; -fx-padding: 8;" text="Mensajes" wrapText="true" />
+            </children>
+            <BorderPane.margin>
+                <Insets bottom="12.0" left="16.0" right="16.0" />
+            </BorderPane.margin>
+        </VBox>
+    </bottom>
+</BorderPane>
