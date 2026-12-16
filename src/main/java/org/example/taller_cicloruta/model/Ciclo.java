@@ -1,30 +1,44 @@
+// Define el paquete del modelo de dominio donde reside la jerarquía principal del proyecto
 package org.example.taller_cicloruta.model;
 
+// Importa Year del paquete java.time para validar dinámicamente que el año de fabricación no supere el año actual
 import java.time.Year;
 
 /**
- * Representa cualquier vehículo atendido en el Taller CicloRuta.
- * Define los atributos comunes, las transiciones de estado y delega en cada
- * subclase el cálculo polimórfico del costo de mantención.
+ * Superclase abstracta que representa cualquier vehículo atendido en el Taller CicloRuta.
+ * Es 'abstract' porque no tiene sentido instanciar un "Ciclo genérico" en la vida real;
+ * obliga a instanciar siempre una subclase concreta (Bicicleta, ScooterElectrico o BicicletaCarga).
+ * Centraliza los atributos comunes, la asociación con Ciclista, el flujo de estados del taller
+ * y define el contrato polimórfico mediante métodos abstractos.
  */
 public abstract class Ciclo {
 
+    // --- CONSTANTES DE ESTADOS DEL FLUJO DE TALLER ---
+    // Evitan errores de escritura ("magic strings") y definen las 4 etapas secuenciales del servicio
     public static final String ESTADO_RECIBIDO = "RECIBIDO";
     public static final String ESTADO_EN_AJUSTE = "EN_AJUSTE";
     public static final String ESTADO_LISTO = "LISTO";
     public static final String ESTADO_ENTREGADO = "ENTREGADO";
 
-    private String codigoFicha;
-    private String marca;
-    private String modelo;
-    private int anioFabricacion;
-    private int kilometrosRecorridos;
-    private String estado;
-    private Ciclista ciclista;
+    // --- ATRIBUTOS COMUNES ENCAPSULADOS (private) ---
+    private String codigoFicha;        // Identificador único de la ficha (ej. BIC001, SCO001, CAR001)
+    private String marca;              // Fabricante del vehículo (ej. Trek, Xiaomi, Tern)
+    private String modelo;             // Modelo específico del vehículo
+    private int anioFabricacion;       // Año de fabricación (validado entre 2000 y el año actual)
+    private int kilometrosRecorridos;  // Kilometraje acumulado (no puede ser negativo)
+    private String estado;             // Estado actual dentro del flujo del taller
+    private Ciclista ciclista;         // Relación de asociación: dueño del vehículo atendido
 
+    /**
+     * Constructor protegido vacío: accesible solo para las subclases y herramientas de persistencia.
+     */
     protected Ciclo() {
     }
 
+    /**
+     * Constructor parametrizado invocado por las subclases mediante super(...).
+     * Ejecuta todas las validaciones de dominio desde el momento en que se crea el objeto en memoria.
+     */
     public Ciclo(String codigoFicha, String marca, String modelo,
                  int anioFabricacion, int kilometrosRecorridos,
                  String estado, Ciclista ciclista) {
@@ -33,14 +47,22 @@ public abstract class Ciclo {
         setModelo(modelo);
         setAnioFabricacion(anioFabricacion);
         setKilometrosRecorridos(kilometrosRecorridos);
+        // Se valida el estado inicial directo (permite cargar desde BD fichas que ya estén en LISTO o ENTREGADO)
         this.estado = validarEstado(estado);
         setCiclista(ciclista);
     }
+
+    // --- GETTERS Y SETTERS CON REGLAS DE VALIDACIÓN ---
 
     public String getCodigoFicha() {
         return codigoFicha;
     }
 
+    /**
+     * Valida y normaliza el código de ficha.
+     * Aplica el patrón Template Method: llama a validarFormatoCodigo(norm), que es un método
+     * abstracto implementado por cada subclase (BIC\d{3}, SCO\d{3} o CAR\d{3}).
+     */
     public void setCodigoFicha(String codigoFicha) {
         if (codigoFicha == null || codigoFicha.trim().isEmpty()) {
             throw new IllegalArgumentException("El código de ficha es obligatorio.");
@@ -78,6 +100,9 @@ public abstract class Ciclo {
         return anioFabricacion;
     }
 
+    /**
+     * Valida que el año de fabricación esté entre el año 2000 y el año calendario vigente.
+     */
     public void setAnioFabricacion(int anioFabricacion) {
         int anioActual = Year.now().getValue();
         if (anioFabricacion < 2000 || anioFabricacion > anioActual) {
@@ -90,6 +115,9 @@ public abstract class Ciclo {
         return kilometrosRecorridos;
     }
 
+    /**
+     * Valida que el kilometraje sea mayor o igual a 0.
+     */
     public void setKilometrosRecorridos(int kilometrosRecorridos) {
         if (kilometrosRecorridos < 0) {
             throw new IllegalArgumentException("Los kilómetros recorridos no pueden ser negativos.");
@@ -102,8 +130,9 @@ public abstract class Ciclo {
     }
 
     /**
-     * Valida y aplica el avance secuencial del estado de servicio:
-     * RECIBIDO -> EN_AJUSTE -> LISTO -> ENTREGADO.
+     * Cambia el estado de la ficha asegurando que se respete estrictamente el orden secuencial:
+     * RECIBIDO -> EN_AJUSTE -> LISTO -> ENTREGADO (no permite retroceder ni saltarse etapas).
+     * Lanza IllegalStateException si se intenta una transición prohibida.
      */
     public void setEstado(String nuevoEstado) {
         String destino = validarEstado(nuevoEstado);
@@ -113,10 +142,17 @@ public abstract class Ciclo {
         this.estado = destino;
     }
 
+    /**
+     * Método auxiliar de consulta rápida usado por CicloRepository para saber si el ciclo
+     * ya fue retirado por el cliente (si es true, deja de ocupar cupo activo en el taller).
+     */
     public boolean estaEntregado() {
         return ESTADO_ENTREGADO.equals(this.estado);
     }
 
+    /**
+     * Verifica que el texto recibido corresponda a uno de los 4 estados oficiales del taller.
+     */
     private String validarEstado(String estado) {
         if (estado == null || estado.trim().isEmpty()) {
             throw new IllegalArgumentException("El estado del servicio es obligatorio.");
@@ -129,26 +165,33 @@ public abstract class Ciclo {
         return norm;
     }
 
+    /**
+     * Máquina de estados: define las transiciones permitidas de una etapa a la siguiente.
+     * Permite mantener el mismo estado (ej. al editar marca/km sin cambiar etapa) o avanzar un paso.
+     */
     private boolean esTransicionValida(String actual, String destino) {
         if (actual.equals(destino)) {
-            return true;
+            return true; // Mantenerse en el mismo estado es válido
         }
         if (ESTADO_RECIBIDO.equals(actual)) {
-            return ESTADO_EN_AJUSTE.equals(destino);
+            return ESTADO_EN_AJUSTE.equals(destino); // De RECIBIDO solo pasa a EN_AJUSTE
         }
         if (ESTADO_EN_AJUSTE.equals(actual)) {
-            return ESTADO_LISTO.equals(destino);
+            return ESTADO_LISTO.equals(destino);     // De EN_AJUSTE solo pasa a LISTO
         }
         if (ESTADO_LISTO.equals(actual)) {
-            return ESTADO_ENTREGADO.equals(destino);
+            return ESTADO_ENTREGADO.equals(destino); // De LISTO solo pasa a ENTREGADO
         }
-        return false;
+        return false; // Si ya está en ENTREGADO o intenta saltar/retroceder, devuelve false
     }
 
     public Ciclista getCiclista() {
         return ciclista;
     }
 
+    /**
+     * Garantiza que toda ficha de atención tenga un cliente dueño asociado (no nulo).
+     */
     public void setCiclista(Ciclista ciclista) {
         if (ciclista == null) {
             throw new IllegalArgumentException("Debe asociar un ciclista válido a la ficha.");
@@ -156,14 +199,31 @@ public abstract class Ciclo {
         this.ciclista = ciclista;
     }
 
+    // --- MÉTODOS ABSTRACTOS (CONTRATO POLIMÓRFICO PARA LAS SUBCLASES) ---
+
+    /**
+     * Cada subclase define la expresión regular válida para su código de ficha (BIC, SCO o CAR).
+     */
     protected abstract boolean validarFormatoCodigo(String codigo);
 
+    /**
+     * Cada subclase calcula su propio costo de mantención según sus tarifas y recargos específicos.
+     */
     public abstract int calcularCostoMantencion();
 
+    /**
+     * Cada subclase devuelve su nombre de categoría ("BICICLETA", "SCOOTER" o "CARGA").
+     */
     public abstract String getTipo();
 
+    /**
+     * Cada subclase formatea sus atributos propios para mostrarlos en la columna detalle de la tabla.
+     */
     public abstract String getDetalleEspecifico();
 
+    /**
+     * Representación textual legible del ciclo para depuración o listados simples.
+     */
     @Override
     public String toString() {
         return codigoFicha + " - " + marca + " " + modelo;
